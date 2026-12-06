@@ -83,7 +83,8 @@ namespace FrdvTool.HelpBone
         public string SourceParent { get; set; } = string.Empty;
         [XmlAttribute]
         public string SourceParent2 { get; set; } = string.Empty;
-
+        [XmlElement]
+        public string Tail { get; set; } = string.Empty;
         public void Read(BinaryReader reader, HashManager hashManager, Dictionary<short, FoxHash> bones)
         {
             Target = ReadIndex(reader, bones);

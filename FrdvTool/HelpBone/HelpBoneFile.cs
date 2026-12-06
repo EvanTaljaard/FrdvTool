@@ -104,7 +104,9 @@ namespace FrdvTool.HelpBone
                         break;
                 }
                 rigDriver.Read(reader,hashManager,bones);
-
+                int remaining = (int)(offsets[i] + 0x80 - reader.BaseStream.Position);
+                if (remaining > 0)
+                    rigDriver.Tail = Convert.ToHexString(reader.ReadBytes(remaining));
                 rigDrivers.Add(rigDriver);
             }
         }
@@ -201,6 +203,13 @@ namespace FrdvTool.HelpBone
                         throw new ArgumentOutOfRangeException($"Unsupported type: {rigDrivers[i].GetType()}");
                 }
                 rigDrivers[i].Write(writer,bones);
+                if (!string.IsNullOrEmpty(rigDrivers[i].Tail))
+                {
+                    var tail = Convert.FromHexString(rigDrivers[i].Tail);
+                    if (writer.BaseStream.Position + tail.Length > offset + 0x80)
+                        throw new Exception($"Tail too long for driver {i}"); 
+                    writer.Write(tail);
+                }
                 writer.WriteZeroes((int)(offset - writer.BaseStream.Position + 0x80));
             }
         }

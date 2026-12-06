@@ -20,13 +20,15 @@ namespace FrdvTool.HelpBone
         [XmlElement]
         public float LimitMaxBDegrees { get; set; }
         [XmlElement]
-        public bool UnknownBool { get; set; }
+        public byte UnknownByte { get; set; }
         [XmlElement]
         public FRDV_ACTION_TYPE_14_UNK_ENUM UnknownEnum { get; set; }
         [XmlElement]
         public Vector3 VecA = new();
         [XmlElement]
         public Vector3 VecB = new();
+        [XmlElement]
+        public float VecAW { get; set; }
         public override void ReadTypeParams(BinaryReader reader, HashManager hashManager)
         {
             Weight = reader.ReadSingle();
@@ -38,10 +40,10 @@ namespace FrdvTool.HelpBone
             reader.ReadBytes(0x4);
             LimitMinBDegrees = reader.ReadSingle();
             LimitMaxBDegrees = reader.ReadSingle();
-            UnknownBool = (reader.ReadByte() > 0); reader.ReadBytes(0x3);
+            UnknownByte = reader.ReadByte(); reader.ReadBytes(0x3);
             UnknownEnum = (FRDV_ACTION_TYPE_14_UNK_ENUM)reader.ReadUInt32();
             VecA = new();
-            VecA.Read(reader); reader.ReadUInt32();
+            VecA.Read(reader); VecAW = reader.ReadSingle();
             VecB = new();
             VecB.Read(reader);
         }
@@ -56,10 +58,10 @@ namespace FrdvTool.HelpBone
             writer.WriteZeroes(sizeof(uint));
             writer.Write(LimitMinBDegrees);
             writer.Write(LimitMaxBDegrees);
-            writer.Write(UnknownBool); writer.AlignStream(sizeof(uint));
+            writer.Write(UnknownByte); writer.AlignStream(sizeof(uint));
             writer.Write((uint)UnknownEnum);
-            VecA.Write(writer); writer.WriteZeroes(sizeof(uint));
-            VecB.Write(writer);
+            VecA.Write(writer); writer.Write(VecAW);
+            VecB.Write(writer); 
         }
     }
 }

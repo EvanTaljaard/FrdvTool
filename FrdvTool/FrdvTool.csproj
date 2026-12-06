@@ -10,5 +10,7 @@
   <ItemGroup>
     <PackageReference Include="CityHash.Net.Legacy" Version="0.1.2" />
   </ItemGroup>
-
+  <ItemGroup>
+    <None Update="fmdl_dictionary.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
