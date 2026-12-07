@@ -4,6 +4,11 @@ Fox Engine .frdv Fox Rig Driver decompiler/compiler. Based on research by Joey35
 # Usage
 To decompile a .frdv file or compile a decompiled .frdv.xml file, simply drag the target file over the application .exe.
 
+**Easy instructions for adding bones**
+Place the fmdl next to the frdv that is unedited, decompile the frdv by dragging and dropping it onto the tool. 
+Add the entries you want to add if that is extra helper bones add them at the bottom of the .xml mostly. 
+Save the frdv.xml file and then place that xml file into the same folder with your fmdl with the added helper bones, and drag and drop the frdv.xml file onto the exe so that it compiles the the frdv file with the correct bone entries this is very important. 
+
 **In command line:**
 > FrdvTool file.frdv
 
